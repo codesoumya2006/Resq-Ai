@@ -318,7 +318,7 @@ To revolutionize emergency dispatch by:
 
 ResQ.AI is a **supplementary system** designed to assist dispatchers, not replace them. All critical decisions should be verified by trained emergency dispatch personnel. In case of doubt, always prioritize life-saving action.
 
-Demo Video Link:https://youtu.be/3jPz0feIYIQ?si=X5abnIzkKbvLHTVN
+Demo Video Link:https://youtu.be/ml0nEy0BzbA
 
 ---
 
