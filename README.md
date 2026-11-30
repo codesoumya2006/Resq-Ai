@@ -320,8 +320,3 @@ ResQ.AI is a **supplementary system** designed to assist dispatchers, not replac
 
 Demo Video Link:https://youtu.be/ml0nEy0BzbA
 
----
-
-**Status:** ✅ Production Ready  
-**Last Updated:** December 2025  
-**Version:** 3.0
