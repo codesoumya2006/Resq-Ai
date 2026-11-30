@@ -1,4 +1,6 @@
 //importing libraries
+const fs = require("fs");
+const path = require("path");
 const cors = require("cors");
 const express = require("express");
 const session = require("express-session");
@@ -54,7 +56,9 @@ io.on('connection', (socket) => {
 const { parseLocationComponents, getLocationHierarchy } = require('./locationParser');
 
 // Initialize SQLite database
-const db = new Database("emergency_calls.db");
+const DB_PATH = process.env.DB_PATH || "emergency_calls.db";
+fs.mkdirSync(path.dirname(path.resolve(DB_PATH)), { recursive: true });
+const db = new Database(DB_PATH);
 
 // Create calls table if it doesn't exist
 db.exec(`

@@ -1,0 +1,26 @@
+FROM node:20-bookworm-slim
+
+WORKDIR /app
+
+# Install build tools in case native dependencies (e.g. better-sqlite3) compile from source
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 make g++ \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --legacy-peer-deps
+
+COPY index_clean.js locationParser.js priorityML.js ./
+
+RUN mkdir -p /app/data
+
+ENV NODE_ENV=production
+ENV PORT=3001
+ENV DB_PATH=/app/data/emergency_calls.db
+
+EXPOSE 3001
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+  CMD node -e "fetch('http://localhost:3001/api/calls').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+
+CMD ["node", "index_clean.js"]

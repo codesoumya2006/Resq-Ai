@@ -176,7 +176,25 @@ Administrative handling.
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### Quick Start with Docker (One Command)
+
+Start the frontend (`http://localhost:3000`), backend API (`http://localhost:3001`), and Ollama (`http://localhost:11434`) together:
+
+```bash
+# (Optional) Configure API keys and overrides
+cp .env.example .env
+
+# Build and start all services
+docker-compose up --build
+```
+
+To pull the default Ollama model (`neural-chat`) into the Docker volume for AI call handling:
+
+```bash
+docker-compose exec ollama ollama pull neural-chat
+```
+
+### Prerequisites (Manual Setup)
 - Node.js (v14+)
 - Twilio account
 - Deepgram API key (optional, for better speech recognition)

@@ -1,0 +1,14 @@
+node_modules
+build
+dist
+.git
+.gitignore
+.env
+.env.*
+*.db
+*.sqlite
+*.log
+logs
+.vscode
+.idea
+src/google.json
